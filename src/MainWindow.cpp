@@ -4,7 +4,19 @@ MainWindow::MainWindow()
 		
 
 {
+
+
 	// 1. CREATE VARIABLES
+
+
+	cpu.readCpuInfo();
+	cpu.calculateValues();
+   
+
+	timer = new QTimer(this);
+	connect(timer, &QTimer::timeout , this, &MainWindow::refreshDash);
+	timer->setInterval(1000);
+	timer->start();
 	// Window setting
 	
 	this->setWindowTitle("System Monitor");
@@ -36,7 +48,11 @@ MainWindow::MainWindow()
 	title->setText("SYSTEM MONITOR");
 	ramTitleLabel->setText("RAM");
 	cpuTitleLabel->setText("CPU");
+	ramValueLabel->setText("40%");
+	cpuValueLabel->setText("66%");
 
+	ramProgressBar->setRange(0,100);
+	cpuProgressBar->setRange(0,100);
 	ramProgressBar->setValue(40);
 	cpuProgressBar->setValue(66);
 	
@@ -58,11 +74,34 @@ MainWindow::MainWindow()
 	cpuValueLabel->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
 	cpuLayout->addWidget(cpuProgressBar);
 	
+	cpuLayout->addStretch(1);
+	ramLayout->addStretch(1);
 	monitorLayout->addLayout(ramLayout);
 	monitorLayout->addLayout(cpuLayout);
 
-	monitorLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
-	this->setLayout(mainLayout);
-	this->show();
+	monitorLayout->setStretch(0,1);
+	monitorLayout->setStretch(1,1);
 
+	monitorLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
+	mainLayout->setSpacing(20);
+	this->setLayout(mainLayout);	
+
+}
+
+void MainWindow::updateValues(double cpuPerc,double ramPerc)
+{
+	double revisedCpu = qBound(0.0, cpuPerc, 100.0); 
+	double revisedRam = qBound(0.0, ramPerc, 100.0);   
+	ramProgressBar->setValue(static_cast<int>(revisedRam));
+	cpuProgressBar->setValue(static_cast<int>(revisedCpu));
+	ramValueLabel->setText(QString::number(revisedRam,'f',1) + "%");
+	cpuValueLabel->setText(QString::number(revisedCpu,'f',1) + "%");
+	
+}
+void MainWindow::refreshDash()
+{
+	if(cpu.readCpuInfo() && cpu.calculateValues() && ram.readMemoryInfo())
+	{
+		this->updateValues(cpu.getCpuUsage(),ram.getUsedMemoryPerc());
+	}
 }

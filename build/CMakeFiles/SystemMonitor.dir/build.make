@@ -97,16 +97,48 @@ CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/rzelonka/Projects/SystemMonitor/src/MainWindow.cpp -o CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.s
 
+CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o: CMakeFiles/SystemMonitor.dir/flags.make
+CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o: /home/rzelonka/Projects/SystemMonitor/src/CPUmonitor.cpp
+CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o: CMakeFiles/SystemMonitor.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o -MF CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o.d -o CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o -c /home/rzelonka/Projects/SystemMonitor/src/CPUmonitor.cpp
+
+CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/rzelonka/Projects/SystemMonitor/src/CPUmonitor.cpp > CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.i
+
+CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/rzelonka/Projects/SystemMonitor/src/CPUmonitor.cpp -o CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.s
+
+CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o: CMakeFiles/SystemMonitor.dir/flags.make
+CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o: /home/rzelonka/Projects/SystemMonitor/src/MemoryMonitor.cpp
+CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o: CMakeFiles/SystemMonitor.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o -MF CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o.d -o CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o -c /home/rzelonka/Projects/SystemMonitor/src/MemoryMonitor.cpp
+
+CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/rzelonka/Projects/SystemMonitor/src/MemoryMonitor.cpp > CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.i
+
+CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/rzelonka/Projects/SystemMonitor/src/MemoryMonitor.cpp -o CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.s
+
 # Object files for target SystemMonitor
 SystemMonitor_OBJECTS = \
 "CMakeFiles/SystemMonitor.dir/src/main.cpp.o" \
-"CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.o"
+"CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.o" \
+"CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o" \
+"CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o"
 
 # External object files for target SystemMonitor
 SystemMonitor_EXTERNAL_OBJECTS =
 
 SystemMonitor: CMakeFiles/SystemMonitor.dir/src/main.cpp.o
 SystemMonitor: CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.o
+SystemMonitor: CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o
+SystemMonitor: CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o
 SystemMonitor: CMakeFiles/SystemMonitor.dir/build.make
 SystemMonitor: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 SystemMonitor: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
@@ -114,7 +146,7 @@ SystemMonitor: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 SystemMonitor: /usr/lib/x86_64-linux-gnu/libGLX.so
 SystemMonitor: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 SystemMonitor: CMakeFiles/SystemMonitor.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable SystemMonitor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable SystemMonitor"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/SystemMonitor.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

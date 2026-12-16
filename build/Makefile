@@ -129,6 +129,30 @@ SystemMonitor/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/build
 .PHONY : SystemMonitor/fast
 
+src/CPUmonitor.o: src/CPUmonitor.cpp.o
+.PHONY : src/CPUmonitor.o
+
+# target to build an object file
+src/CPUmonitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.o
+.PHONY : src/CPUmonitor.cpp.o
+
+src/CPUmonitor.i: src/CPUmonitor.cpp.i
+.PHONY : src/CPUmonitor.i
+
+# target to preprocess a source file
+src/CPUmonitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.i
+.PHONY : src/CPUmonitor.cpp.i
+
+src/CPUmonitor.s: src/CPUmonitor.cpp.s
+.PHONY : src/CPUmonitor.s
+
+# target to generate assembly for a file
+src/CPUmonitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/CPUmonitor.cpp.s
+.PHONY : src/CPUmonitor.cpp.s
+
 src/MainWindow.o: src/MainWindow.cpp.o
 .PHONY : src/MainWindow.o
 
@@ -152,6 +176,30 @@ src/MainWindow.s: src/MainWindow.cpp.s
 src/MainWindow.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/MainWindow.cpp.s
 .PHONY : src/MainWindow.cpp.s
+
+src/MemoryMonitor.o: src/MemoryMonitor.cpp.o
+.PHONY : src/MemoryMonitor.o
+
+# target to build an object file
+src/MemoryMonitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.o
+.PHONY : src/MemoryMonitor.cpp.o
+
+src/MemoryMonitor.i: src/MemoryMonitor.cpp.i
+.PHONY : src/MemoryMonitor.i
+
+# target to preprocess a source file
+src/MemoryMonitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.i
+.PHONY : src/MemoryMonitor.cpp.i
+
+src/MemoryMonitor.s: src/MemoryMonitor.cpp.s
+.PHONY : src/MemoryMonitor.s
+
+# target to generate assembly for a file
+src/MemoryMonitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SystemMonitor.dir/build.make CMakeFiles/SystemMonitor.dir/src/MemoryMonitor.cpp.s
+.PHONY : src/MemoryMonitor.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -186,9 +234,15 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... SystemMonitor"
+	@echo "... src/CPUmonitor.o"
+	@echo "... src/CPUmonitor.i"
+	@echo "... src/CPUmonitor.s"
 	@echo "... src/MainWindow.o"
 	@echo "... src/MainWindow.i"
 	@echo "... src/MainWindow.s"
+	@echo "... src/MemoryMonitor.o"
+	@echo "... src/MemoryMonitor.i"
+	@echo "... src/MemoryMonitor.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

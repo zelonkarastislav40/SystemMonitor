@@ -11,5 +11,7 @@ add_executable(SystemMonitor
     src/main.cpp
     src/MainWindow.cpp
     src/MainWindow.h
+    src/CPUmonitor.cpp
+    src/MemoryMonitor.cpp
 ) 
 target_link_libraries(SystemMonitor PRIVATE Qt6::Widgets)
