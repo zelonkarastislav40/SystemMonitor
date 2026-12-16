@@ -12,6 +12,12 @@ class MainWindow : public QWidget
 {
 public:
     explicit MainWindow();
+
+private:
+    QProgressBar *ramProgressBar;
+    QProgressBar *cpuProgressBar;
+    QLabel *cpuValueLabel;
+    QLabel *ramValueLabel;
 };
 
 #endif
