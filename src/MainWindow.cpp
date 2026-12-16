@@ -1,26 +1,35 @@
+// CLASS MainWindow
+// FILE: src/MainWindow.cpp
+// AUTHOR: Rastislav Zelonka
+// PURPOUSE: MANAGES APPLICATION WINDOW AND ITS VISUAL CONTENTS.
+// Detail: class creates a application window containing multiple UI elements, 
+//			receives data from other classes included in header table and created as object members in this class
+//			data are refreshed every 1000ms via timer - timeout signal conected to refresDashboard method which  calls method that receives needed data and updates the UI elements
+// CHANGE LOG:
+//version V01.0.1 | 16.12.2025 - Rastislav Zelonka - Creating basic window and UI elements showing CPU and RAM usage in % via labels and progress bars, connected MemoryMonitor and CPUmonitor classes to this class.
+
+
 #include "MainWindow.h"
 
+//CONSTRUCTOR
 MainWindow::MainWindow()
-		
-
 {
-
-
-	// 1. CREATE VARIABLES
-
-
+	
+	// FIRST CPU READING TO CREATE PREVIOUS RECORD
 	cpu.readCpuInfo();
 	cpu.calculateValues();
-   
-
+   	
+	// SETTING UP TIMER
 	timer = new QTimer(this);
 	connect(timer, &QTimer::timeout , this, &MainWindow::refreshDash);
 	timer->setInterval(1000);
-	timer->start();
-	// Window setting
-	
+
+	// Window setting	
 	this->setWindowTitle("System Monitor");
 	this->resize(900,600);
+
+
+	//CREATE VARIABLES
 
 	// Main Layout
 	QVBoxLayout *mainLayout = new QVBoxLayout;
@@ -41,22 +50,17 @@ MainWindow::MainWindow()
 	QLabel *ramTitleLabel = new QLabel;
 	ramValueLabel = new QLabel;
 
-	// 2. FILL DATA
-
-
-	//Title section
+	// FILL HARDCODED LABELS	
 	title->setText("SYSTEM MONITOR");
 	ramTitleLabel->setText("RAM");
 	cpuTitleLabel->setText("CPU");
-	ramValueLabel->setText("40%");
-	cpuValueLabel->setText("66%");
 
+	// SET EXPLICIT RANGE FOR PROGRESS BARS
 	ramProgressBar->setRange(0,100);
 	cpuProgressBar->setRange(0,100);
-	ramProgressBar->setValue(40);
-	cpuProgressBar->setValue(66);
+
 	
-	// 3.COMPOSE PARTS
+	//COMPOSE PARTS
 
 	mainLayout->addWidget(title);
 	title->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
@@ -76,6 +80,7 @@ MainWindow::MainWindow()
 	
 	cpuLayout->addStretch(1);
 	ramLayout->addStretch(1);
+
 	monitorLayout->addLayout(ramLayout);
 	monitorLayout->addLayout(cpuLayout);
 
@@ -84,10 +89,15 @@ MainWindow::MainWindow()
 
 	monitorLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
 	mainLayout->setSpacing(20);
-	this->setLayout(mainLayout);	
+	this->setLayout(mainLayout);
 
+	//INITIAL DATA READING AND TIMER START	
+	this->refreshDash();
+	timer->start();
 }
 
+
+// CHANGES DASBOARD VALUES BASED ON PASSED ARGS
 void MainWindow::updateValues(double cpuPerc,double ramPerc)
 {
 	double revisedCpu = qBound(0.0, cpuPerc, 100.0); 
@@ -98,6 +108,8 @@ void MainWindow::updateValues(double cpuPerc,double ramPerc)
 	cpuValueLabel->setText(QString::number(revisedCpu,'f',1) + "%");
 	
 }
+
+// REFRESHES DASHBOARD | ITS CONNECTED TO TIMEOUT SIGNAL
 void MainWindow::refreshDash()
 {
 	if(cpu.readCpuInfo() && cpu.calculateValues() && ram.readMemoryInfo())

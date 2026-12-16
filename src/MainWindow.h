@@ -1,3 +1,12 @@
+// CLASS MainWindow
+// FILE: src/MainWindow.h
+// AUTHOR: Rastislav Zelonka
+// PURPOUSE: Header defining variables libraries and methods for MainWindow class
+// Detail:  For more info see src/MainWindow.cpp
+// CHANGE LOG:
+//version V01.0.1 | 16.12.2025 - Rastislav Zelonka - defining constructor and methods to manage dashboard data visualization, definig variables which will be changed during app runtime, adding cpu and ram monitors as class members
+
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
