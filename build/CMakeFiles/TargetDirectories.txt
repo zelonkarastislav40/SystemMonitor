@@ -1,0 +1,3 @@
+/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles/SystemMonitor.dir
+/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles/edit_cache.dir
+/home/rzelonka/Projects/SystemMonitor/build/CMakeFiles/rebuild_cache.dir
