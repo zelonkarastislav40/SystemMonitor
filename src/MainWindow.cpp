@@ -6,9 +6,9 @@ MainWindow::MainWindow()
 {
 	// 1. CREATE VARIABLES
 	// Window setting
-	QWidget *window = new QWidget;
-	window->setWindowTitle("System Monitor");
-	window->resize(900,600);
+	
+	this->setWindowTitle("System Monitor");
+	this->resize(900,600);
 
 	// Main Layout
 	QVBoxLayout *mainLayout = new QVBoxLayout;
@@ -62,7 +62,7 @@ MainWindow::MainWindow()
 	monitorLayout->addLayout(cpuLayout);
 
 	monitorLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
-	window->setLayout(mainLayout);
-	window->show();
+	this->setLayout(mainLayout);
+	this->show();
 
 }
