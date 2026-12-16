@@ -2,11 +2,16 @@
 #define MAINWINDOW_H
 
 #include <QWidget>
+#include <QHBoxLayout>
+#include <QPushButton>
+#include <QVBoxLayout>
+#include <QProgressBar>
+#include <QLabel>
 
 class MainWindow : public QWidget
 {
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow();
 };
 
 #endif
